@@ -19,13 +19,18 @@ repositories {
     maven(url = "https://jitpack.io")
 }
 ```
-**For Gradle Groovy DSL (build.gradle):**
+
+<details>
+<summary><b>For Gradle Groovy DSL (build.gradle):</b></summary>
+
 ```groovy
 repositories {
     mavenCentral()
     maven { url 'https://jitpack.io' }
 }
 ```
+
+</details>
 
 ### Step 2: Add the Dependency
 Include DOPE Query Builder as a dependency in your project. Make sure to replace `<Version>` with the newest JitpackVersion of DOPE:
@@ -39,13 +44,18 @@ dependencies {
     implementation("com.github.ergon.dope-query-builder:crystal-map-connector:<Version>")
 }
 ```
-**For Gradle Groovy DSL (build.gradle):**
+
+<details>
+<summary><b>For Gradle Groovy DSL (build.gradle):</b></summary>
+
 ```groovy
 dependencies {
     implementation 'com.github.ergon.dope-query-builder:core:<Version>'
     implementation 'com.github.ergon.dope-query-builder:crystal-map-connector:<Version>'
 }
 ```
+
+</details>
 
 ### Step 3: Sync Your Project
 After updating your build.gradle.kts file, sync your project with Gradle to ensure all dependencies are properly downloaded. This can typically be done through your IDE or by running the following command in your terminal:
