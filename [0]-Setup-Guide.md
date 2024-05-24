@@ -1,6 +1,6 @@
 # Setup Guide for DOPE Query Builder 
 ## Introduction
-This guide outlines how to integrate the DOPE Query Builder into your Kotlin projects using either Gradle Kotlin DSL (build.gradle.kts) or Groovy DSL (build.gradle).
+This guide outlines how to integrate the DOPE Query Builder into your Kotlin projects using either Gradle Kotlin DSL (_build.gradle.kts_) or Groovy DSL (_build.gradle_).
 
 ## Prerequisites
 Before you start, make sure you have the following ready:
