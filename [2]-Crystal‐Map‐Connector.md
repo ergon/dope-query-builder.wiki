@@ -1,18 +1,14 @@
 # Crystal-Map-Connector Module
 
-The Crystal-Map-Connector module provides extension functions for CMTypes, allowing you to use all the functions from the Core Module with these types. This ensures compatibility and extends the functionality of the Core Module to work seamlessly with CMTypes.
-
-## General
-
-The Crystal-Map-Connector module integrates CMTypes into the DOPE framework. CMTypes represent specialized data types that can be used similarly to the types in the Core Module. With this connector, any function that operates on Core Module types can also be applied to CMTypes, providing a consistent and extended functionality.
+The Crystal-Map-Connector module integrates types of the [crystal-map framework](https://github.com/SchwarzIT/crystal-map) (_CMTypes_) into the DOPE framework. _CMTypes_ represent specialized data types that can be used similarly to the types in the Core Module. With this connector, any function that operates on Core Module types can also be applied to CMTypes, providing a consistent and extended functionality.
 
 ## Using CMTypes
 
-There are two approaches to use the CMTypes in DOPE: creating them manually or using them through Schemas.
+There are two approaches to use the _CMTypes_ in DOPE: creating them manually or using them through Schemas.
 
 ### Using CMTypes Manually
 
-You can create different CMTypes (CMField, CMList, CMObject, CMObjectList) with an external library:
+You can create different _CMTypes_ (_CMField, CMList, CMObject, CMObjectList_) by including the crystal-map framework:
 
 **For Gradle Kotlin DSL (build.gradle.kts):**
 
@@ -45,11 +41,11 @@ val cmPersonHobbies = CMList<String>("hobbies", "person")
 
 ### Using CMTypes Through Schemas
 
-There is also an [external library](https://github.com/SchwarzIT/crystal-map/wiki/%5B2%5D-Entity---MapWrapper#schemas) that can be used to create Schemas, which contain your defined Fields with the CMTypes.
+Crystal-map also provides a possibility to create [schemas](https://github.com/SchwarzIT/crystal-map/wiki/%5B2%5D-Entity---MapWrapper#schemas), which then contain your defined fields.
 
 ## Clauses
 
-The CMTypes can be used exactly the same as the Fields in the Core Module.
+The _CMTypes_ can be used exactly the same as the fields in the Core Module.
 
 ```kotlin
 val result = QueryBuilder()
@@ -61,7 +57,7 @@ val result = QueryBuilder()
 
 ### Example
 
-Combining multiple Clauses using CMTypes can be done in a similar manner as with the Core Module:
+Combining multiple Clauses using _CMTypes_ can be done in a similar manner as with the Core Module:
 
 ```kotlin
 val personBucket = UnaliasedBucket("person")
