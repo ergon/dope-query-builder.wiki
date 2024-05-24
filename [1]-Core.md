@@ -1,4 +1,3 @@
-
 # Core module in DOPE Query Builder
 
 The Core module includes all the implementations for functions that replicate SQL++ functions.
