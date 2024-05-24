@@ -1,6 +1,8 @@
 # Crystal-Map-Connector Module
 
-The Crystal-Map-Connector module integrates types of the [crystal-map framework](https://github.com/SchwarzIT/crystal-map) (_CMTypes_) into the DOPE framework. _CMTypes_ represent specialized data types that can be used similarly to the types in the Core Module. With this connector, any function that operates on Core Module types can also be applied to CMTypes, providing a consistent and extended functionality.
+The Crystal-Map-Connector module integrates types of the [crystal-map framework](https://github.com/SchwarzIT/crystal-map) (_CMTypes_) into the DOPE framework. _CMTypes_ represent specialized data types that can be used similarly to the types in the Core Module.
+
+With this connector, any function that operates on Core Module types can also be applied to CMTypes, providing a consistent and extended functionality.
 
 ## Using CMTypes
 
