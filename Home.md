@@ -1,1 +1,1 @@
-# Welcome to DOPE Query Builder Wiki
+# Welcome to the DOPE Query Builder Wiki
