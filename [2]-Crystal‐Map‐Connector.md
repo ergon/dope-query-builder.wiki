@@ -10,7 +10,7 @@ There are two approaches to use the _CMTypes_ in DOPE: creating them manually or
 
 ### Using CMTypes Manually
 
-You can create different _CMTypes_ (_CMField, CMList, CMObject, CMObjectList_) by including the crystal-map framework:
+You can create different _CMTypes_ (_CMField, CMList, CMObject, CMObjectList_) by including the crystal-map-api framework:
 
 **For Gradle Kotlin DSL (build.gradle.kts):**
 
