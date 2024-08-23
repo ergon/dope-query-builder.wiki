@@ -5,8 +5,7 @@ The Core module includes all the implementations for functions that replicate SQ
 ## General
 
 With DOPE Core, you can build an AST (Abstract Syntax Tree) consisting of various [Clauses](#clauses) and [Expressions](#expressions). The AST
-can be built using the `build()` function, which returns a _DopeResult_. The _DopeResult_ contains a string with the query and a map with all the
-parameters used in the query.
+can be built using the `build()` function, which returns a _DopeQuery_. The _DopeQuery_ contains a string with the query and a map with all the parameters used in the query.
 
 ***
 
