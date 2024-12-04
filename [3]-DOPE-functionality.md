@@ -2,7 +2,7 @@
 
 ## Clauses
 
-### SELECT Clause
+### [Select Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/selectclause.html)
 
 | Syntax                    | DOPE                               | Link                                                                                                        |
 |---------------------------|------------------------------------|-------------------------------------------------------------------------------------------------------------|
@@ -41,7 +41,7 @@
 
 ---
 
-### UPDATE Clause
+### [Update Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/update.html)
 
 | Syntax    | DOPE                       | Link                                                                                                                    |
 |-----------|----------------------------|-------------------------------------------------------------------------------------------------------------------------|
@@ -54,7 +54,7 @@
 
 ---
 
-### DELETE Clause
+### [Delete Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/delete.html)
 
 | Syntax    | DOPE                           | Link                                                                                                                    |
 |-----------|--------------------------------|-------------------------------------------------------------------------------------------------------------------------|
@@ -64,11 +64,9 @@
 | OFFSET    | .offset(...)                   | [OFFSET Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/delete.html#offset-clause)       |
 | RETURNING | .returning(...)                | [RETURNING Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/delete.html#returning-clause) |
 
----
+## Functions
 
-### Supported Functions
-
-#### Number Functions
+### [Number Functions](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)
 
 | Syntax  | DOPE         | Link                                                                                                       |
 |---------|--------------|------------------------------------------------------------------------------------------------------------|
@@ -98,7 +96,7 @@
 
 ---
 
-#### String Functions
+### [String Functions](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html)
 
 | Syntax       | DOPE              | Link                                                                                                                           |
 |--------------|-------------------|--------------------------------------------------------------------------------------------------------------------------------|
@@ -138,7 +136,7 @@
 
 ---
 
-#### Date Functions
+### [Date Functions](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html)
 
 | Syntax  | DOPE           | Link                                                                                                                    |
 |---------|----------------|-------------------------------------------------------------------------------------------------------------------------|
@@ -146,7 +144,7 @@
 
 ---
 
-#### Array Functions
+### [Array Functions](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html)
 
 | Syntax              | DOPE                   | Link                                                                                                                                        |
 |---------------------|------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
@@ -182,7 +180,7 @@
 
 ---
 
-#### Collection Functions
+### [Collection Functions](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/collectionops.html)
 
 | Syntax          | DOPE                 | Link                                                                                                                                  |
 |-----------------|----------------------|---------------------------------------------------------------------------------------------------------------------------------------|
@@ -196,7 +194,7 @@
 
 ---
 
-#### Type Functions
+### [Type Functions](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/typefun.html)
 
 | Syntax    | DOPE         | Link                                                                                                                        |
 |-----------|--------------|-----------------------------------------------------------------------------------------------------------------------------|
@@ -215,18 +213,16 @@
 
 ---
 
-#### Comparison Functions
+### [Comparison Functions](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonfun.html)
 
 | Syntax   | DOPE          | Link                                                                                                           |
 |----------|---------------|----------------------------------------------------------------------------------------------------------------|
 | GREATEST | .greatestOf() | [GREATEST Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonfun.html) |
 | LEAST    | .leastOf()    | [LEAST Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonfun.html)    |
 
----
+## Operators and Expressions
 
-### Operators and Expressions
-
-#### Logical Operators
+### [Logical Operators](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/logicalops.html)
 
 | Syntax | DOPE      | Link                                                                                                                  |
 |--------|-----------|-----------------------------------------------------------------------------------------------------------------------|
@@ -236,7 +232,7 @@
 
 ---
 
-#### Aggregate Functions
+### [Aggregate Functions](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/aggregatefun.html)
 
 | Syntax    | DOPE                | Link                                                                                                                     |
 |-----------|---------------------|--------------------------------------------------------------------------------------------------------------------------|
@@ -254,7 +250,7 @@
 
 ---
 
-#### Arithmetic Operators
+### [Arithmetic Operators](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/arithmetic.html)
 
 | Syntax | DOPE      | Link                                                                                                     |
 |--------|-----------|----------------------------------------------------------------------------------------------------------|
@@ -267,7 +263,7 @@
 
 ---
 
-#### Relational Operators
+### [Relational Operators](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html)
 
 | Syntax         | DOPE                       | Link                                                                                                                        |
 |----------------|----------------------------|-----------------------------------------------------------------------------------------------------------------------------|
@@ -290,7 +286,7 @@
 
 ---
 
-#### Conditional Functions for Unknowns
+### [Conditional Functions for Unknowns](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/condfununknown.html)
 
 | Syntax          | DOPE                 | Link                                                                                                                                      |
 |-----------------|----------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
@@ -304,7 +300,7 @@
 
 ---
 
-#### Meta Functions and Operators
+#### [Meta Functions and Operators](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/metafun.html#meta)
 
 | Syntax               | DOPE                 | Link                                                                                                        |
 |----------------------|----------------------|-------------------------------------------------------------------------------------------------------------|
@@ -319,7 +315,7 @@
 
 ---
 
-#### Conditional Operators
+### [Conditional Operators](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/conditionalops.html)
 
 | Syntax    | DOPE            | Link                                                                                                                                    |
 |-----------|-----------------|-----------------------------------------------------------------------------------------------------------------------------------------|
@@ -330,7 +326,7 @@
 
 ---
 
-#### Use Clause
+### [Use Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/hints.html)
 
 | Syntax    | DOPE              | Link                                                                                                                   |
 |-----------|-------------------|------------------------------------------------------------------------------------------------------------------------|
