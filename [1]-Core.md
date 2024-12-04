@@ -133,20 +133,4 @@ val result = QueryBuilder()
 // result.queryString = "SELECT person.* FROM person WHERE person.isEmployed JOIN city ON person.cityId = city.id GROUP BY person.name ORDER BY person.age LIMIT 10 OFFSET 5"
 ```
 
-In DOPE we support currently these Clauses:
-
-* Select
-* Select Raw
-* Select Distinct
-* From
-* Join
-* Unnest
-* Where
-* OrderBy
-* GroupBy
-* Limit
-* Offset
-* Delete
-* Returning
-
 ***
