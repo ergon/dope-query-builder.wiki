@@ -300,7 +300,7 @@
 
 ---
 
-#### [Meta Functions and Operators](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/metafun.html#meta)
+### [Meta Functions and Operators](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/metafun.html#meta)
 
 | Syntax               | DOPE                 | Link                                                                                                        |
 |----------------------|----------------------|-------------------------------------------------------------------------------------------------------------|
