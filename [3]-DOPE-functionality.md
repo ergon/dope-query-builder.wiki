@@ -1,0 +1,340 @@
+# Supported Expressions and Clauses
+
+## Clauses
+
+### SELECT Clause
+
+| Syntax                    | DOPE                               | Link                                                                                                        |
+|---------------------------|------------------------------------|-------------------------------------------------------------------------------------------------------------|
+| SELECT                    | QueryBuilder().select(...)         | [SELECT Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/selectclause.html)   |
+| SELECT *                  | QueryBuilder().selectAsterisk()    | [SELECT Syntax](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/select-syntax.html)           |
+| SELECT DISTINCT           | QueryBuilder().selectDistinct(...) | [SELECT Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/selectclause.html)   |
+| SELECT RAW                | QueryBuilder().selectRaw(...)      | [SELECT Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/selectclause.html)   |
+| SELECT * FROM             | QueryBuilder().selectFrom(...)     | [SELECT Syntax](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/select-syntax.html)           |
+| FROM                      | .from(...)                         | [FROM Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/from.html)             |
+| UNNEST                    | .unnest(...)                       | [UNNEST Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/unnest.html)         |
+| JOIN ... ON               | .join(...)                         | [JOIN Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/join.html)             |
+| JOIN ... ON KEYS          | .join(...)                         | [JOIN Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/join.html)             |
+| JOIN ... ON KEY FOR       | .join(...)                         | [JOIN Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/join.html)             |
+| INNER JOIN ... ON         | .innerJoin(...)                    | [JOIN Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/join.html)             |
+| INNER JOIN ... ON KEYS    | .innerJoin(...)                    | [JOIN Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/join.html)             |
+| INNER JOIN ... ON KEY FOR | .innerJoin(...)                    | [JOIN Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/join.html)             |
+| LEFT JOIN ... ON          | .leftJoin(...)                     | [JOIN Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/join.html)             |
+| LEFT JOIN ... ON KEYS     | .leftJoin(...)                     | [JOIN Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/join.html)             |
+| LEFT JOIN ... ON KEY FOR  | .leftJoin(...)                     | [JOIN Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/join.html)             |
+| RIGHT JOIN ... ON         | .rightJoin(...)                    | [JOIN Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/join.html)             |
+| RIGHT JOIN ... ON KEYS    | .rightJoin(...)                    | [JOIN Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/join.html)             |
+| RIGHT JOIN ... ON KEY FOR | .rightJoin(...)                    | [JOIN Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/join.html)             |
+| WHERE                     | .where(...)                        | [WHERE Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/where.html)           |
+| GROUP BY                  | .groupBy(...)                      | [GROUP BY Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/groupby.html)      |
+| ORDER BY                  | .orderBy(...)                      | [ORDER BY Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/orderby.html)      |
+| LIMIT                     | .limit(...)                        | [LIMIT Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/limit.html)           |
+| OFFSET                    | .offset(...)                       | [OFFSET Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/offset.html)         |
+| (SELECT ...)              | .asExpression()                    | [Subqueries](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/subqueries.html)        |
+| (SELECT ...) AS ...       | .alias(...)                        | [Aliases](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/selectclause.html#aliases) |
+| UNION                     | .union(...)                        | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)         |
+| UNION ALL                 | .unionAll(...)                     | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)         |
+| INTERSECT                 | .intersect(...)                    | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/intersect.html)     |
+| INTERSECT ALL             | .intersectAll(...)                 | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/intersect.html)     |
+| EXCEPT                    | .except(...)                       | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/except.html)        |
+| EXCEPT ALL                | .exceptAll(...)                    | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/except.html)        |
+
+---
+
+### UPDATE Clause
+
+| Syntax    | DOPE                       | Link                                                                                                                    |
+|-----------|----------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| UPDATE    | QueryBuilder().update(...) | [UPDATE Statement](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/update.html)                  |
+| SET       | .set(...)                  | [SET Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/update.html#set-clause)             |
+| UNSET     | .unset(...)                | [UNSET Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/update.html#unset-clause)         |
+| WHERE     | .where(...)                | [WHERE Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/update.html#where-clause)         |
+| LIMIT     | .limit(...)                | [LIMIT Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/update.html#limit-clause)         |
+| RETURNING | .returning(...)            | [RETURNING Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/update.html#returning-clause) |
+
+---
+
+### DELETE Clause
+
+| Syntax    | DOPE                           | Link                                                                                                                    |
+|-----------|--------------------------------|-------------------------------------------------------------------------------------------------------------------------|
+| DELETE    | QueryBuilder().deleteFrom(...) | [DELETE Statement](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/delete.html)                  |
+| WHERE     | .where(...)                    | [WHERE Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/delete.html#where-clause)         |
+| LIMIT     | .limit(...)                    | [LIMIT Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/delete.html#limit-clause)         |
+| OFFSET    | .offset(...)                   | [OFFSET Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/delete.html#offset-clause)       |
+| RETURNING | .returning(...)                | [RETURNING Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/delete.html#returning-clause) |
+
+---
+
+### Supported Functions
+
+#### Number Functions
+
+| Syntax  | DOPE         | Link                                                                                                       |
+|---------|--------------|------------------------------------------------------------------------------------------------------------|
+| ABS     | abs(...)     | [ABS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)     |
+| ACOS    | acos(...)    | [ACOS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)    |
+| ASIN    | asin(...)    | [ASIN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)    |
+| ATAN    | atan(...)    | [ATAN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)    |
+| ATAN2   | atan2(...)   | [ATAN2 Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)   |
+| CEIL    | ceil(...)    | [CEIL Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)    |
+| COS     | cos(...)     | [COS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)     |
+| DEGREES | degrees(...) | [DEGREES Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html) |
+| E       | e()          | [E Constant](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)       |
+| EXP     | exp(...)     | [EXP Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)     |
+| FLOOR   | floor(...)   | [FLOOR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)   |
+| LOG     | log(...)     | [LOG Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)     |
+| LN      | ln(...)      | [LN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)      |
+| POWER   | power(...)   | [POWER Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)   |
+| PI      | pi()         | [PI Constant](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)      |
+| RADIANS | radians(...) | [RADIANS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html) |
+| RANDOM  | random(...)  | [RANDOM Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)  |
+| ROUND   | round(...)   | [ROUND Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)   |
+| SIGN    | sign(...)    | [SIGN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)    |
+| SIN     | sin(...)     | [SIN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)     |
+| SQRT    | sqrt(...)    | [SQRT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)    |
+| TAN     | tan(...)     | [TAN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)     |
+| TRUNC   | trunc(...)   | [TRUNC Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/numericfun.html)   |
+
+---
+
+#### String Functions
+
+| Syntax       | DOPE              | Link                                                                                                                           |
+|--------------|-------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| CONCAT2      | concat2(...)      | [CONCAT2 Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-concat2)       |
+| CONCAT       | concat(...)       | [CONCAT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-concat)         |
+| CONTAINS     | contains(...)     | [CONTAINS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-contains)     |
+| INITCAP      | initCap(...)      | [INITCAP Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-initcap)       |
+| LENGTH       | length(...)       | [LENGTH Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-length)         |
+| LOWER        | lower(...)        | [LOWER Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-lower)           |
+| LPAD         | lpad(...)         | [LPAD Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-lpad)             |
+| LTRIM        | ltrim(...)        | [LTRIM Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-ltrim)           |
+| MASK         | mask(...)         | [MASK Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-mask)             |
+| MB_LENGTH    | mbLength(...)     | [MB_LENGTH Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-mb-length)       |
+| MB_LPAD      | mbLpad(...)       | [MB_LPAD Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-mb-lpad)           |
+| MB_POSITION1 | mbPosition1(...)  | [MB_POSITION1 Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-mb-position1) |
+| MB_POSITION  | mbPosition(...)   | [MB_POSITION Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-mb-position)   |
+| MB_RPAD      | mbRpad(...)       | [MB_RPAD Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-mb-rpad)           |
+| MB_SUBSTR1   | mbSubstring1(...) | [MB_SUBSTR1 Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-mb-substr1)     |
+| MB_SUBSTR    | mbSubstring(...)  | [MB_SUBSTR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-mb-substr)       |
+| POSITION1    | position1(...)    | [POSITION1 Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-position1)   |
+| POSITION     | position(...)     | [POSITION Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-position)     |
+| REPEAT       | repeat(...)       | [REPEAT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-repeat)         |
+| REPLACE      | replace(...)      | [REPLACE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-replace)       |
+| REVERSE      | reverse(...)      | [REVERSE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-reverse)       |
+| RPAD         | rpad(...)         | [RPAD Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-rpad)             |
+| RTRIM        | rtrim(...)        | [RTRIM Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-rtrim)           |
+| SPLIT        | split(...)        | [SPLIT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-split)           |
+| SUBSTR1      | substring1(...)   | [SUBSTR1 Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-substr1)       |
+| SUBSTR       | substring(...)    | [SUBSTR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-substr)         |
+| SUFFIXES     | suffixes(...)     | [SUFFIXES Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-suffixes)     |
+| TITLE        | title(...)        | [TITLE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-title)           |
+| TOKENS       | tokens(...)       | [TOKENS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-token)          |
+| TRIM         | trim(...)         | [TRIM Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-trim)             |
+| UPPER        | upper(...)        | [UPPER Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-upper)           |
+| URL_DECODE   | urlDecode(...)    | [URL_DECODE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-urldecode)  |
+| URL_ENCODE   | urlEncode(...)    | [URL_ENCODE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/stringfun.html#fn-str-urlencode)  |
+
+---
+
+#### Date Functions
+
+| Syntax  | DOPE           | Link                                                                                                                    |
+|---------|----------------|-------------------------------------------------------------------------------------------------------------------------|
+| NOW_STR | nowString(...) | [NOW_STR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-now-str) |
+
+---
+
+#### Array Functions
+
+| Syntax              | DOPE                   | Link                                                                                                                                        |
+|---------------------|------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|
+| ARRAY_APPEND        | arrayAppend(...)       | [ARRAY_APPEND Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-append)               |
+| ARRAY_AVG           | arrayAverage(...)      | [ARRAY_AVG Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-avg)                     |
+| ARRAY_BINARY_SEARCH | arrayBinarySearch(...) | [ARRAY_BINARY_SEARCH Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-binary-search) |
+| ARRAY_CONCAT        | arrayConcat(...)       | [ARRAY_CONCAT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-concat)               |
+| ARRAY_CONTAINS      | arrayContains(...)     | [ARRAY_CONTAINS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-contains)           |
+| ARRAY_COUNT         | arrayCount(...)        | [ARRAY_COUNT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-count)                 |
+| ARRAY_DISTINCT      | arrayDistinct(...)     | [ARRAY_DISTINCT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-distinct)           |
+| ARRAY_EXCEPT        | arrayExcept(...)       | [ARRAY_EXCEPT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-except)               |
+| ARRAY_FLATTEN       | arrayFlatten(...)      | [ARRAY_FLATTEN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-flatten)             |
+| ARRAY_IFNULL        | arrayIfNull(...)       | [ARRAY_IFNULL Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-ifnull)               |
+| ARRAY_INSERT        | arrayInsert(...)       | [ARRAY_INSERT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-insert)               |
+| ARRAY_INTERSECT     | arrayIntersect(...)    | [ARRAY_INTERSECT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-intersect)         |
+| ARRAY_LENGTH        | arrayLength(...)       | [ARRAY_LENGTH Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-length)               |
+| ARRAY_MAX           | arrayMax(...)          | [ARRAY_MAX Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-max)                     |
+| ARRAY_MIN           | arrayMin(...)          | [ARRAY_MIN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-min)                     |
+| ARRAY_MOVE          | arrayMove(...)         | [ARRAY_MOVE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-move)                   |
+| ARRAY_POSITION      | arrayPosition(...)     | [ARRAY_POSITION Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-position)           |
+| ARRAY_PREPEND       | arrayPrepend(...)      | [ARRAY_PREPEND Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-prepend)             |
+| ARRAY_PUT           | arrayPut(...)          | [ARRAY_PUT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-put)                     |
+| ARRAY_RANGE         | arrayRange(...)        | [ARRAY_RANGE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-range)                 |
+| ARRAY_REMOVE        | arrayRemove(...)       | [ARRAY_REMOVE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-remove)               |
+| ARRAY_REPEAT        | arrayRepeat(...)       | [ARRAY_REPEAT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-repeat)               |
+| ARRAY_REPLACE       | arrayReplace(...)      | [ARRAY_REPLACE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-replace)             |
+| ARRAY_REVERSE       | arrayReverse(...)      | [ARRAY_REVERSE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-reverse)             |
+| ARRAY_SORT          | arraySort(...)         | [ARRAY_SORT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-sort)                   |
+| ARRAY_STAR          | arrayStar(...)         | [ARRAY_STAR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-star)                   |
+| ARRAY_SUM           | arraySum(...)          | [ARRAY_SUM Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-sum)                     |
+| ARRAY_SYMDIFF       | arraySymDiff(...)      | [ARRAY_SYMDIFF Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-symdiff)             |
+| ARRAY_UNION         | arrayUnion(...)        | [ARRAY_UNION Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-union)                 |
+
+---
+
+#### Collection Functions
+
+| Syntax          | DOPE                 | Link                                                                                                                                  |
+|-----------------|----------------------|---------------------------------------------------------------------------------------------------------------------------------------|
+| EXISTS          | exists(...)          | [EXISTS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/collectionops.html#exists)                   |
+| IN              | .inArray(...)        | [IN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/collectionops.html#collection-op-in)             |
+| NOT IN          | .notInArray(...)     | [NOT IN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/collectionops.html#collection-op-in)         |
+| ANY SATISFIES   | .any(...)            | [ANY Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/collectionops.html#collection-op-any)           |
+| EVERY SATISFIES | .every(...)          | [EVERY Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/collectionops.html#collection-op-every)       |
+| WITHIN          | .withinArray(...)    | [WITHIN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/collectionops.html#collection-op-within)     |
+| NOT WITHIN      | .notWithinArray(...) | [NOT WITHIN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/collectionops.html#collection-op-within) |
+
+---
+
+#### Type Functions
+
+| Syntax    | DOPE         | Link                                                                                                                        |
+|-----------|--------------|-----------------------------------------------------------------------------------------------------------------------------|
+| ISARRAY   | .isArray()   | [ISARRAY Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/typefun.html#fn-type-isarray)     |
+| ISATOM    | .isAtom()    | [ISATOM Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/typefun.html#fn-type-isatom)       |
+| ISBOOLEAN | .isBoolean() | [ISBOOLEAN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/typefun.html#fn-type-isboolean) |
+| ISNUMBER  | .isNumber()  | [ISNUMBER Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/typefun.html#fn-type-isnumber)   |
+| ISOBJECT  | .isObject()  | [ISOBJECT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/typefun.html#fn-type-isobject)   |
+| ISSTRING  | .isString()  | [ISSTRING Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/typefun.html#fn-type-isstring)   |
+| TOARRAY   | .toArray()   | [TOARRAY Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/typefun.html#fn-type-toarray)     |
+| TOBOOLEAN | .toBool()    | [TOBOOLEAN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/typefun.html#fn-type-toboolean) |
+| TONUMBER  | .toNumber()  | [TONUMBER Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/typefun.html#fn-type-tonumber)   |
+| TOOBJECT  | .toObject()  | [TOOBJECT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/typefun.html#fn-type-toobject)   |
+| TOSTRING  | .toStr()     | [TOSTRING Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/typefun.html#fn-type-tostring)   |
+| TYPE      | typeOf(...)  | [TYPE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/typefun.html#fn-type-type)           |
+
+---
+
+#### Comparison Functions
+
+| Syntax   | DOPE          | Link                                                                                                           |
+|----------|---------------|----------------------------------------------------------------------------------------------------------------|
+| GREATEST | .greatestOf() | [GREATEST Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonfun.html) |
+| LEAST    | .leastOf()    | [LEAST Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonfun.html)    |
+
+---
+
+### Operators and Expressions
+
+#### Logical Operators
+
+| Syntax | DOPE      | Link                                                                                                                  |
+|--------|-----------|-----------------------------------------------------------------------------------------------------------------------|
+| AND    | .and(...) | [AND Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/logicalops.html#logical-op-and) |
+| OR     | .or(...)  | [OR Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/logicalops.html#or-operator)     |
+| NOT    | not(...)  | [NOT Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/logicalops.html#logical-op-not) |
+
+---
+
+#### Aggregate Functions
+
+| Syntax    | DOPE                | Link                                                                                                                     |
+|-----------|---------------------|--------------------------------------------------------------------------------------------------------------------------|
+| ARRAY_AGG | arrayAggregate(...) | [ARRAY_AGG Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/aggregatefun.html#array_agg) |
+| AVG       | avg(...)            | [AVG Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/aggregatefun.html#avg)             |
+| COUNT     | count(...)          | [COUNT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/aggregatefun.html#count)         |
+| COUNT(*)  | countAsterisk()     | [COUNT(*) Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/aggregatefun.html#count_all)  |
+| MAX       | max(...)            | [MAX Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/aggregatefun.html#max)             |
+| MEAN      | mean(...)           | [MEAN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/aggregatefun.html#mean)           |
+| MEDIAN    | median(...)         | [MEDIAN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/aggregatefun.html#median)       |
+| MIN       | min(...)            | [MIN Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/aggregatefun.html#min)             |
+| STDDEV    | stdDev(...)         | [STDDEV Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/aggregatefun.html#stddev)       |
+| SUM       | sum(...)            | [SUM Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/aggregatefun.html#sum)             |
+| VARIANCE  | variance(...)       | [VARIANCE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/aggregatefun.html#variance)   |
+
+---
+
+#### Arithmetic Operators
+
+| Syntax | DOPE      | Link                                                                                                     |
+|--------|-----------|----------------------------------------------------------------------------------------------------------|
+| +      | .add(...) | [Addition Operator](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/arithmetic.html)       |
+| /      | .div(...) | [Division Operator](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/arithmetic.html)       |
+| %      | .mod(...) | [Modulo Operator](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/arithmetic.html)         |
+| *      | .mul(...) | [Multiplication Operator](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/arithmetic.html) |
+| -      | .sub(...) | [Subtraction Operator](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/arithmetic.html)    |
+| -(...) | neg(...)  | [Negation Operator](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/arithmetic.html)       |
+
+---
+
+#### Relational Operators
+
+| Syntax         | DOPE                       | Link                                                                                                                        |
+|----------------|----------------------------|-----------------------------------------------------------------------------------------------------------------------------|
+| =              | .isEqualTo(...)            | [Equality Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html)              |
+| !=             | .isNotEqualTo(...)         | [Inequality Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html)            |
+| \>=            | .isGreaterOrEqualThan(...) | [Greater Than or Equal Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html) |
+| \>             | .isGreaterThan(...)        | [Greater Than Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html)          |
+| \<=            | .isLessOrEqualThan(...)    | [Less Than or Equal Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html)    |
+| \<             | .isLessThan(...)           | [Less Than Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html)             |
+| BETWEEN        | .between(...)              | [BETWEEN Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html#between)       |
+| NOT BETWEEN    | .notBetween(...)           | [NOT BETWEEN Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html#between)   |
+| IS MISSING     | .isMissing()               | [IS MISSING Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html#is)         |
+| IS NOT MISSING | .isNotMissing()            | [IS NOT MISSING Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html#is)     |
+| IS NULL        | .isNull()                  | [IS NULL Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html#is)            |
+| IS NOT NULL    | .isNotNull()               | [IS NOT NULL Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html#is)        |
+| IS VALUED      | .isValued()                | [IS VALUED Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html#is)          |
+| IS NOT VALUED  | .isNotValued()             | [IS NOT VALUED Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html#is)      |
+| LIKE           | .isLike(...)               | [LIKE Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html#like)             |
+| NOT LIKE       | .isNotLike(...)            | [LIKE Operator](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/comparisonops.html#like)             |
+
+---
+
+#### Conditional Functions for Unknowns
+
+| Syntax          | DOPE                 | Link                                                                                                                                      |
+|-----------------|----------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| DECODE          | decode(...)          | [DECODE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/condfununknown.html#decode)                      |
+| IFMISSING       | ifMissing(...)       | [IFMISSING Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/condfununknown.html#if_missing)               |
+| IFMISSINGORNULL | ifMissingOrNull(...) | [IFMISSINGORNULL Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/condfununknown.html#if_missing_or_null) |
+| COALESCE        | coalesce(...)        | [COALESCE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/condfununknown.html#coalesce)                  |
+| IFNULL          | ifNull(...)          | [IFNULL Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/condfununknown.html#if_null)                     |
+| NVL2            | nvl2(...)            | [NVL2 Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/condfununknown.html#nvl2)                          |
+| NVL             | nvl(...)             | [NVL Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/condfununknown.html#nvl)                            |
+
+---
+
+#### Meta Functions and Operators
+
+| Syntax               | DOPE                 | Link                                                                                                        |
+|----------------------|----------------------|-------------------------------------------------------------------------------------------------------------|
+| META()               | meta()               | [META Function](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/metafun.html#meta)            |
+| META(...)            | meta(...)            | [META Function](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/metafun.html#meta)            |
+| META(...).cas        | meta(...).cas        | [META.cas Property](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/metafun.html#meta)        |
+| META(...).expiration | meta(...).expiration | [META.expiration Property](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/metafun.html#meta) |
+| META(...).flags      | meta(...).flags      | [META.flags Property](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/metafun.html#meta)      |
+| META(...).id         | meta(...).id         | [META.id Property](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/metafun.html#meta)         |
+| META(...).type       | meta(...).type       | [META.type Property](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/metafun.html#meta)       |
+| META(...).keyspace   | meta(...).keyspace   | [META.keyspace Property](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/metafun.html#meta)   |
+
+---
+
+#### Conditional Operators
+
+| Syntax    | DOPE            | Link                                                                                                                                    |
+|-----------|-----------------|-----------------------------------------------------------------------------------------------------------------------------------------|
+| CASE      | case()          | [CASE Expression](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/conditionalops.html#searched-case-expressions) |
+| CASE ...  | case(...)       | [CASE Expression](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/conditionalops.html#simple-case-expressions)   |
+| WHEN THEN | .condition(...) | [CASE WHEN THEN](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/conditionalops.html#simple-case-expressions)    |
+| ELSE      | .otherwise(...) | [CASE ELSE](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/conditionalops.html#simple-case-expressions)         |
+
+---
+
+#### Use Clause
+
+| Syntax    | DOPE              | Link                                                                                                                   |
+|-----------|-------------------|------------------------------------------------------------------------------------------------------------------------|
+| USE INDEX | .useIndex(...)    | [USE INDEX Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/hints.html#use-index-clause) |
+| USING GSI | .useGsiIndex(...) | [USING GSI Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/hints.html#use-index-clause) |
+| USING FTS | .useFtsIndex(...) | [USING FTS Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/hints.html#use-index-clause) |
+| USE KEYS  | .useKeys(...)     | [USE KEYS Clause](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/hints.html#use-keys-clause)   |
