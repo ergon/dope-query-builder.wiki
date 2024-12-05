@@ -34,10 +34,10 @@
 | (SELECT ...) AS ...       | .alias(...)                        | [Aliases](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/selectclause.html#aliases) |
 | UNION                     | .union(...)                        | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)         |
 | UNION ALL                 | .unionAll(...)                     | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)         |
-| INTERSECT                 | .intersect(...)                    | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/intersect.html)     |
-| INTERSECT ALL             | .intersectAll(...)                 | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/intersect.html)     |
-| EXCEPT                    | .except(...)                       | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/except.html)        |
-| EXCEPT ALL                | .exceptAll(...)                    | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/except.html)        |
+| INTERSECT                 | .intersect(...)                    | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)     |
+| INTERSECT ALL             | .intersectAll(...)                 | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)     |
+| EXCEPT                    | .except(...)                       | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)        |
+| EXCEPT ALL                | .exceptAll(...)                    | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)        |
 
 ---
 
