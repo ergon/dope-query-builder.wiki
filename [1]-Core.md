@@ -127,7 +127,7 @@ val result = QueryBuilder()
     .offset(5)
     .build()
 
-// result.queryString = "SELECT person.*FROM person JOIN city ON person.cityId = city.id WHERE person.age > 14 GROUP BY person.name ORDER BY  person.age LIMIT 10 OFFSET 5"
+// result.queryString = "SELECT person.* FROM person JOIN city ON person.cityId = city.id WHERE person.age > 14 GROUP BY person.name ORDER BY  person.age LIMIT 10 OFFSET 5"
 ```
 
 ***
