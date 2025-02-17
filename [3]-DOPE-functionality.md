@@ -173,7 +173,7 @@
 | ARRAY_REPLACE       | arrayReplace(...)      | [ARRAY_REPLACE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-replace)             |
 | ARRAY_REVERSE       | arrayReverse(...)      | [ARRAY_REVERSE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-reverse)             |
 | ARRAY_SORT          | arraySort(...)         | [ARRAY_SORT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-sort)                   |
-| ARRAY_STAR          | arrayStar(...)         | [ARRAY_STAR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-star)                   |
+| ARRAY_STAR          | .unpack()         | [ARRAY_STAR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-star)                   |
 | ARRAY_SUM           | arraySum(...)          | [ARRAY_SUM Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-sum)                     |
 | ARRAY_SYMDIFF       | arraySymDiff(...)      | [ARRAY_SYMDIFF Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-symdiff)             |
 | ARRAY_UNION         | arrayUnion(...)        | [ARRAY_UNION Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-union)                 |
