@@ -34,10 +34,10 @@
 | (SELECT ...) AS ...       | .alias(...)                        | [Aliases](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/selectclause.html#aliases) |
 | UNION                     | .union(...)                        | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)         |
 | UNION ALL                 | .unionAll(...)                     | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)         |
-| INTERSECT                 | .intersect(...)                    | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)     |
-| INTERSECT ALL             | .intersectAll(...)                 | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)     |
-| EXCEPT                    | .except(...)                       | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)        |
-| EXCEPT ALL                | .exceptAll(...)                    | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)        |
+| INTERSECT                 | .intersect(...)                    | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)         |
+| INTERSECT ALL             | .intersectAll(...)                 | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)         |
+| EXCEPT                    | .except(...)                       | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)         |
+| EXCEPT ALL                | .exceptAll(...)                    | [Set Operations](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/union.html)         |
 
 ---
 
@@ -138,9 +138,38 @@
 
 ### [Date Functions](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html)
 
-| Syntax  | DOPE           | Link                                                                                                                    |
-|---------|----------------|-------------------------------------------------------------------------------------------------------------------------|
-| NOW_STR | nowString(...) | [NOW_STR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-now-str) |
+| Syntax            | DOPE                       | Link                                                                                                                                   |
+|-------------------|----------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
+| CLOCK_LOCAL       | localClockString(...)      | [CLOCK_LOCAL Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-clock-local)        |
+| CLOCK_MILLIS      | clockMillis()              | [CLOCK_MILLIS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-clock-millis)      |
+| CLOCK_STR         | clockString(...)           | [CLOCK_STR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-clock-str)            |
+| CLOCK_TZ          | formattedClockIn(...)      | [CLOCK_TZ Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-clock-tz)              |
+| CLOCK_UTC         | utcClockString(...)        | [CLOCK_UTC Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-clock-utc)            |
+| DATE_ADD_MILLIS   | .addDateUnit(...)          | [DATE_ADD_MILLIS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-add-millis)     |
+| DATE_ADD_STR      | .addDateUnit(...)          | [DATE_ADD_STR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-add-str)           |
+| DATE_DIFF_MILLIS  | .differenceIn(...)         | [DATE_DIFF_MILLIS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-diff-millis)   |
+| DATE_DIFF_STR     | .differenceIn(...)         | [DATE_DIFF_STR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-diff-str)         |
+| DATE_FORMAT_STR   | .formatDate(...)           | [DATE_FORMAT_STR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-format)         |
+| DATE_PART_MILLIS  | .extractDateComponent(...) | [DATE_PART_MILLIS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-part-millis)   |
+| DATE_PART_STR     | .extractDateComponent(...) | [DATE_PART_STR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-part-str)         |
+| DATE_RANGE_MILLIS | .dateRangeBy(...)          | [DATE_RANGE_MILLIS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-range-millis) |
+| DATE_RANGE_STR    | .dateRangeBy(...)          | [DATE_RANGE_STR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-range-str)       |
+| DATE_TRUNC_MILLIS | .truncateTo(...)           | [DATE_TRUNC_MILLIS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-trunc-millis) |
+| DATE_TRUNC_STR    | .truncateTo(...)           | [DATE_TRUNC_STR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-trunc-str)       |
+| DURATION_TO_STR   | .toDurationString()        | [DURATION_TO_STR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-duration-to-str)     |
+| MILLIS            | .toMillis()                | [MILLIS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-to-millis)               |
+| MILLIS_TO_STR     | .toFormattedDate(...)      | [MILLIS_TO_STR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-to-str)           |
+| MILLIS_TO_TZ      | .toTimeZone(...)           | [MILLIS_TO_TZ Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-millis-to-tz)      |
+| MILLIS_TO_UTC     | .toUtcDate(...)            | [MILLIS_TO_UTC Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-millis-to-utc)    |
+| NOW_LOCAL_STR     | localNowString(...)        | [NOW_LOCAL_STR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-now-local)        |
+| NOW_MILLIS        | nowEpochMillis()           | [NOW_MILLIS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-now-millis)          |
+| NOW_STR           | nowString(...)             | [NOW_STR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-now-str)                |
+| NOW_UTC_STR       | utcNowString(...)          | [NOW_UTC_STR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-now-utc)            |
+| STR_TO_DURATION   | .toDurationNanos()         | [STR_TO_DURATION Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-str-to-duration)     |
+| STR_TO_MILLIS     | .toEpochMillis(...)        | [STR_TO_MILLIS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-date-str-to-millis)    |
+| STR_TO_UTC        | .toUtcDate()               | [STR_TO_UTC Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-str-to-utc)               |
+| WEEKDAY_MILLIS    | .extractWeekdayName(...)   | [WEEKDAY_MILLIS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-weekday-millis)       |
+| WEEKDAY_STR       | .extractWeekdayName()      | [WEEKDAY_STR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/datefun.html#fn-weekday-str)             |
 
 ---
 
@@ -173,7 +202,7 @@
 | ARRAY_REPLACE       | arrayReplace(...)      | [ARRAY_REPLACE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-replace)             |
 | ARRAY_REVERSE       | arrayReverse(...)      | [ARRAY_REVERSE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-reverse)             |
 | ARRAY_SORT          | arraySort(...)         | [ARRAY_SORT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-sort)                   |
-| ARRAY_STAR          | .unpack()         | [ARRAY_STAR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-star)                   |
+| ARRAY_STAR          | .unpack()              | [ARRAY_STAR Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-star)                   |
 | ARRAY_SUM           | arraySum(...)          | [ARRAY_SUM Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-sum)                     |
 | ARRAY_SYMDIFF       | arraySymDiff(...)      | [ARRAY_SYMDIFF Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-symdiff)             |
 | ARRAY_UNION         | arrayUnion(...)        | [ARRAY_UNION Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/arrayfun.html#fn-array-union)                 |
@@ -210,6 +239,27 @@
 | TOOBJECT  | .toObject()  | [TOOBJECT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/typefun.html#fn-type-toobject)   |
 | TOSTRING  | .toStr()     | [TOSTRING Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/typefun.html#fn-type-tostring)   |
 | TYPE      | typeOf(...)  | [TYPE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/typefun.html#fn-type-type)           |
+
+---
+
+### [Object Functions](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/objectfun.html)
+
+| Syntax              | DOPE                  | Link                                                                                                                                         |
+|---------------------|-----------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| OBJECT_ADD          | .addAttribute(...)    | [OBJECT_ADD Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/objectfun.html#fn-object-add)                   |
+| OBJECT_CONCAT       | .concat(...)          | [OBJECT_CONCAT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/objectfun.html#fn-object-concat)             |
+| OBJECT_GET          | .getField(...)        | [OBJECT_GET Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/objectfun.html#fn-object-get)                   |
+| OBJECT_LENGTH       | .getLength()          | [OBJECT_LENGTH Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/objectfun.html#fn-object-length)             |
+| OBJECT_NAMES        | .getNames()           | [OBJECT_NAMES Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/objectfun.html#fn-object-names)               |
+| OBJECT_PAIRS        | .getPairs()           | [OBJECT_PAIRS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/objectfun.html#fn-object-pairs)               |
+| OBJECT_PAIRS_NESTED | .getNestedPairs(...)  | [OBJECT_PAIRS_NESTED Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/objectfun.html#fn-object-pairs-nested) |
+| OBJECT_PATHS        | .getPaths(...)        | [OBJECT_PATHS Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/objectfun.html#fn-object-paths)               |
+| OBJECT_PUT          | .putAttribute(...)    | [OBJECT_PUT Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/objectfun.html#fn-object-put)                   |
+| OBJECT_REMOVE       | .removeAttribute(...) | [OBJECT_REMOVE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/objectfun.html#fn-object-remove)             |
+| OBJECT_RENAME       | .renameAttribute(...) | [OBJECT_RENAME Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/objectfun.html#fn-object-rename)             |
+| OBJECT_REPLACE      | .replace(...)         | [OBJECT_REPLACE Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/objectfun.html#fn-object-replace)           |
+| OBJECT_UNWRAP       | .unwrap()             | [OBJECT_UNWRAP Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/objectfun.html#fn-object-unwrap)             |
+| OBJECT_VALUES       | .getValues()          | [OBJECT_VALUES Function](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/objectfun.html#fn-object-values)             |
 
 ---
 
@@ -312,6 +362,16 @@
 | META(...).id         | meta(...).id         | [META.id Property](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/metafun.html#meta)         |
 | META(...).type       | meta(...).type       | [META.type Property](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/metafun.html#meta)       |
 | META(...).keyspace   | meta(...).keyspace   | [META.keyspace Property](https://docs.couchbase.com/cloud/n1ql/n1ql-language-reference/metafun.html#meta)   |
+
+---
+
+### [Full Text Search Functions](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/searchfun.html)
+
+| Syntax       | DOPE                     | Link                                                                                                                        |
+|--------------|--------------------------|-----------------------------------------------------------------------------------------------------------------------------|
+| SEARCH       | fullTextSearch(...)      | [SEARCH FUnction](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/searchfun.html#search)             |
+| SEARCH_META  | fullTextSearchMeta(...)  | [SEARCH META FUnction](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/searchfun.html#search_meta)   |
+| SEARCH_SCORE | fullTextSearchScore(...) | [SEARCH SCORE FUnction](https://docs.couchbase.com/server/current/n1ql/n1ql-language-reference/searchfun.html#search_score) |
 
 ---
 
