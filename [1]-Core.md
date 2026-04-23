@@ -1,11 +1,24 @@
 # Core module in DOPE Query Builder
 
-The Core module includes all the implementations for functions that replicate SQL++ functions.
+The Core module is the type-safe AST behind DOPE. It contains all Clauses, Expressions, Operators, and `ValidType`s that replicate SQL++/N1QL language constructs. Core on its own does not render a query string — pair it with a `QueryResolver` (for Couchbase: the `couchbase` module's `CouchbaseResolver`) to get a concrete query.
 
 ## General
 
-With DOPE Core, you can build an AST (Abstract Syntax Tree) consisting of various [Clauses](#clauses) and [Expressions](#expressions). The AST
-can be built using the `build()` function, which returns a _DopeQuery_. The _DopeQuery_ contains a string with the query and a map with all the parameters used in the query.
+With DOPE Core, you build an AST consisting of [Clauses](#clauses) and [Expressions](#expressions). The AST is rendered by calling `build(resolver)`, which returns a `DopeQuery`. For Couchbase, this is a `CouchbaseDopeQuery` with:
+
+* `queryString` — the rendered SQL++/N1QL string.
+* `parameters` — a `DopeParameters` value holding `namedParameters` (`Map<String, Any>`) and `positionalParameters` (`List<Any>`).
+
+```kotlin
+import ch.ergon.dope.QueryBuilder
+import ch.ergon.dope.couchbase.CouchbaseResolver
+
+val query = QueryBuilder.select(personName, personAge).build(CouchbaseResolver())
+query.queryString   // "SELECT person.name, person.age"
+query.parameters    // DopeParameters(namedParameters = {}, positionalParameters = [])
+```
+
+`QueryBuilder` is a Kotlin `object` (singleton), so entry points such as `QueryBuilder.select(...)`, `QueryBuilder.selectAsterisk()`, `QueryBuilder.selectDistinct(...)`, `QueryBuilder.selectRaw(...)`, `QueryBuilder.selectFrom(...)`, `QueryBuilder.with(...)`, `QueryBuilder.update(...)`, and `QueryBuilder.deleteFrom(...)` are called without parentheses on `QueryBuilder` itself.
 
 ***
 
@@ -13,37 +26,34 @@ can be built using the `build()` function, which returns a _DopeQuery_. The _Dop
 
 ### NumberExpression
 
-NumberExpressions are expressions that produce a numeric result. These are useful for performing arithmetic operations within your query. For example, you can add a constant to a field, multiply a field by a constant, or combine multiple operations.
+NumberExpressions produce a numeric result. Use them for arithmetic within a query — add a constant to a field, multiply a field, or combine operations.
 
 ```kotlin
-personAge.plus(3) // -> "person.age + 3"
-2.mul(personAge).sub(5) // -> "2 * person.age - 5"
+personAge.add(3)         // -> "person.age + 3"
+2.mul(personAge).sub(5)  // -> "2 * person.age - 5"
 ```
 
 ### StringExpression
-StringExpressions are expressions that produce a string result. These expressions are handy for string manipulation within your queries. You can
-concatenate strings, trim whitespace, or perform other string operations.
+StringExpressions produce a string result. Handy for string manipulation — concatenation, trimming, padding, etc.
 
 ```kotlin
-concat("_", personName, "_") // -> "CONCAT("_", person.age, "_")"
-ltrim(personName) // -> "LTRIM(person.name)"
+"_".concat(personName, "_")   // -> "CONCAT(\"_\", person.name, \"_\")"
+personName.ltrim()            // -> "LTRIM(person.name)"
 ```
 
 ### BooleanExpression
 
-BooleanExpressions are expressions that produce a boolean result. These expressions are useful for making comparisons and logical operations
-within your query. You can check for equality, pattern matching, or null checks.
+BooleanExpressions produce a boolean result. Used in `WHERE` and JOIN conditions for equality, pattern matching, null checks, and logical combinations.
 
 ```kotlin
-personAge.isEqualTo(18) // -> "person.age = 18"
-personName.isLike("A%") // -> "person.name LIKE "A%""
-personName.isNotNull() // -> "person.name IS NOT NULL"
+personAge.isEqualTo(18)      // -> "person.age = 18"
+personName.isLike("A%")      // -> "person.name LIKE \"A%\""
+personName.isNotNull()       // -> "person.name IS NOT NULL"
 ```
+
 ### Fields
 
-A Field in DOPE represents a property in a JSON document and can have the same ValidTypes as some Expressions.
-
-Here's how you can create a Field:
+A `Field` represents a property in a JSON document and is typed with a `ValidType` (`NumberType`, `StringType`, `BooleanType`, `ArrayType<T>`, `ObjectType`, …).
 
 ```kotlin
 val personName = Field<StringType>(name = "name", path = "person")
@@ -51,16 +61,27 @@ val personAge = Field<NumberType>(name = "age", path = "person")
 val isPersonEmployed = Field<BooleanType>(name = "isEmployed", path = "person")
 ```
 
-In this example, we have a String property _person.name_, a Number property _person.age_ and a Boolean property _person.isEmployed_.
+Here we have a String property `person.name`, a Number property `person.age`, and a Boolean property `person.isEmployed`.
+
+### Literals
+
+Use `toDopeType()` to lift a Kotlin primitive into an expression:
+
+```kotlin
+import ch.ergon.dope.resolvable.expression.type.toDopeType
+
+val literalNumber = 42.toDopeType()
+val literalString = "hello".toDopeType()
+val literalBoolean = true.toDopeType()
+```
 
 ### Parameters
 
-The *build()* function also returns Parameters, which are stored in a map with names or positions as keys and values.
-To create a Parameter, you can use the *asParameter()* extension function, which works with Numbers, Strings, Booleans and Collections.
+`build()` returns parameters in a `DopeParameters` value, split into `namedParameters` and `positionalParameters`. Create parameters with the `asParameter()` extension — it works for `Number`, `String`, `Boolean`, `Map<String, Any>`, and collections of those types.
 
 #### Named Parameters
 
-You can create a Named Parameter by passing a name to the *asParameter()*-function.
+Pass a name to get a named parameter (`$name`).
 
 ```kotlin
 7.asParameter("number") // -> "$number"
@@ -68,7 +89,7 @@ You can create a Named Parameter by passing a name to the *asParameter()*-functi
 
 #### Positional Parameters
 
-If you don't pass a name, DOPE creates a Positional Parameter.
+Omit the name to get a positional parameter (`$1`, `$2`, …).
 
 ```kotlin
 7.asParameter() // -> "$1"
@@ -77,20 +98,40 @@ If you don't pass a name, DOPE creates a Positional Parameter.
 #### Example
 
 ```kotlin
-
 val parameter1 = 2.asParameter()
 val parameter2 = 5.asParameter("param")
 val parameter3 = "peter".asParameter()
 
-val result = QueryBuilder()
-    .select(
-        parameter1.isEqualTo(parameter2)
-    ).where(
-        personName.isNotEqualTo(parameter3)
-    ).build()
+val result = QueryBuilder
+    .select(parameter1.isEqualTo(parameter2))
+    .where(personName.isNotEqualTo(parameter3))
+    .build(CouchbaseResolver())
 
-// result.queryString = "SELECT $1 = $param WHERE person.name != $2"
-// result.parameters = { "$1": 2, "param": "5", "$2": "peter"}
+// result.queryString -> "SELECT $1 = $param WHERE person.name != $2"
+// result.parameters  -> DopeParameters(
+//     namedParameters       = { "param" to 5 },
+//     positionalParameters  = [2, "peter"]
+// )
+```
+
+***
+
+## Buckets
+
+A `Bucket` is any table-like source you can read from. DOPE ships two:
+
+```kotlin
+import ch.ergon.dope.resolvable.bucket.UnaliasedBucket
+
+val personBucket = UnaliasedBucket("person")     // -> "person"
+val personAlias  = personBucket.alias("p")       // -> "person AS p"
+```
+
+Buckets also support scope and collection paths:
+
+```kotlin
+UnaliasedBucket("person").withScope("hr")                           // -> "hr.person"
+UnaliasedBucket("person").withScopeAndCollection("hr", "employees") // -> "hr.employees.person"
 ```
 
 ***
@@ -99,35 +140,91 @@ val result = QueryBuilder()
 
 ### Select
 
-DOPE has several Select Clauses for different purposes. All of them can be created using the QueryBuilder. The basic Select Clause takes multiple Expressions and looks like this:
+DOPE has several `SELECT` entry points, all on `QueryBuilder`. The basic `SELECT` takes one or more selectables:
 
 ```kotlin
-val result = QueryBuilder()
-    .select(personName, personAge) // personName and personAge are the Fields created above
-    .build()
+val result = QueryBuilder
+    .select(personName, personAge)
+    .build(CouchbaseResolver())
 
-// result.queryString = "SELECT person.name, person.age"
+// result.queryString -> "SELECT person.name, person.age"
 ```
 
-Other Selects include `Select Raw` and `Select Distinct`.
+Other SELECT variants: `selectAsterisk()`, `selectDistinct(...)`, `selectRaw(expression)`, and the shortcut `selectFrom(bucket)` (which is equivalent to `selectAsterisk().from(bucket)`).
 
-You can chain multiple Clauses like this:
+Clauses can be chained:
 
 ```kotlin
 val personBucket = UnaliasedBucket("person")
 
-val result = QueryBuilder()
+val result = QueryBuilder
     .select(personBucket.asterisk())
     .from(personBucket)
-    .join(UnaliasedBucket("city"), onCondition = personCityId.isEqualTo(cityId))
+    .join(UnaliasedBucket("city"), condition = personCityId.isEqualTo(cityId))
     .where(personAge.isGreaterThan(14))
     .groupBy(personName)
     .orderBy(personAge)
     .limit(10)
     .offset(5)
-    .build()
+    .build(CouchbaseResolver())
 
-// result.queryString = "SELECT person.* FROM person JOIN city ON person.cityId = city.id WHERE person.age > 14 GROUP BY person.name ORDER BY  person.age LIMIT 10 OFFSET 5"
+// result.queryString -> "SELECT person.* FROM person JOIN city ON person.cityId = city.id WHERE person.age > 14 GROUP BY person.name ORDER BY person.age LIMIT 10 OFFSET 5"
 ```
+
+### LET
+
+LET bindings are introduced with `withVariables(...)` and `assignTo(...)`:
+
+```kotlin
+import ch.ergon.dope.resolvable.expression.type.assignTo
+
+val isAdult = "isAdult".assignTo(personAge.isGreaterThan(18))
+
+val result = QueryBuilder
+    .select(personName)
+    .from(personBucket)
+    .withVariables(isAdult)
+    .where(isAdult)
+    .build(CouchbaseResolver())
+```
+
+### WITH (Common Table Expressions)
+
+`QueryBuilder.with(...)` starts a CTE:
+
+```kotlin
+val sub = QueryBuilder
+    .select(personName)
+    .from(personBucket)
+
+val cte = "p".assignTo(sub)
+
+val result = QueryBuilder
+    .with(cte)
+    .selectAsterisk()
+    .from(UnaliasedBucket("p"))
+    .build(CouchbaseResolver())
+```
+
+### Update / Delete
+
+`QueryBuilder.update(bucket)` starts an UPDATE, `QueryBuilder.deleteFrom(bucket)` starts a DELETE. Both support `where`, `limit`, and the `returning*` family.
+
+```kotlin
+import ch.ergon.dope.resolvable.clause.model.toNewValue
+
+val update = QueryBuilder
+    .update(personBucket)
+    .set(personAge.toNewValue(30))
+    .where(personAge.isGreaterThan(18))
+    .build(CouchbaseResolver())
+
+val delete = QueryBuilder
+    .deleteFrom(personBucket)
+    .where(personAge.isGreaterThan(18))
+    .build(CouchbaseResolver())
+```
+
+For the full list of supported clauses, operators, and functions, see **[[3]-DOPE-functionality]**.
 
 ***
